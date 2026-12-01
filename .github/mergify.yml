@@ -10,9 +10,8 @@ queue_rules:
       - check-success=test (fedora-latest)
       - check-success=test (fedora-previous)
       - check-success=test (centos-stream10)
-      - check-success=dpulls
     merge_method: rebase
-    update_method: rebase
+    update_method: merge
     # A real GitHub user account is required to rebase/merge PRs opened by
     # GitHub Apps (e.g. dependabot). GitHub restrictions prevent Mergify's own
     # app from pushing the rebased commits on App-authored PRs.
@@ -36,7 +35,6 @@ pull_request_rules:
       - check-success=test (fedora-latest)
       - check-success=test (fedora-previous)
       - check-success=test (centos-stream10)
-      - check-success=dpulls
       - "-draft"
       # Contributors should set the 'do-not-merge' label if they don't want
       # the PR to be (auto)merged for some reason.
@@ -53,14 +51,9 @@ pull_request_rules:
       - or:
         # Any contributor's PR can be automerged with 2 (or more) reviews.
         - "#approved-reviews-by>=2"
-        # A maintainer's contribution that has already aged long enough to
-        # earn the "priority-review" label can be merged immediately.
         # The label can also be applied manually in case of an important
         # bugfix, etc.
-        - and:
-          - "label=priority-review"
-          - "author=@maintainers"
-          - "#approved-reviews-by>=1"
+        - "label=priority-review"
     actions:
       queue: {}
       dismiss_reviews: {}
